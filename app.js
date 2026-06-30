@@ -217,8 +217,8 @@ async function makePdf() {
     draw(page, `Page ${pageNo} of 2`, 492, 786, 8, regularFont, rgb(1, 0.9, 0.72));
     page.drawRectangle({ x: 30, y: 28, width: 535, height: 708, borderColor: colors.line, borderWidth: 1 });
   };
-  const section = (page, title, yPos) => {
-    page.drawRectangle({ x: 42, y: yPos - 5, width: 511, height: 24, color: colors.soft });
+  const section = (page, title, yPos, width = 511) => {
+    page.drawRectangle({ x: 42, y: yPos - 5, width, height: 24, color: colors.soft });
     page.drawRectangle({ x: 42, y: yPos - 5, width: 5, height: 24, color: colors.red });
     draw(page, title, 56, yPos + 2, 11, boldFont, colors.darkRed);
     return yPos - 22;
@@ -269,7 +269,7 @@ async function makePdf() {
     draw(page1Pdf, "PHOTO", 471, 636, 10, boldFont, colors.muted);
   }
 
-  let y = section(page1Pdf, "Member Details", 668);
+  let y = section(page1Pdf, "Member Details", 668, 360);
   field(page1Pdf, "Full Name", data.fullName, 56, y, 332);
   y -= 34;
   field(page1Pdf, "Father's / Guardian Name", data.guardianName, 56, y, 332);
