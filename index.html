@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iron Heaven Gym Admission Form</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="form-panel" aria-labelledby="formTitle">
+        <div class="brand-bar">
+          <div>
+            <p class="eyebrow">Iron Heaven</p>
+            <h1 id="formTitle">Gym Admission Form</h1>
+            <p class="subtitle">Sign up today and start your transformation with confidence.</p>
+            <div class="brand-stats" aria-label="Gym highlights">
+              <span>Strength</span>
+              <span>Discipline</span>
+              <span>Transformation</span>
+            </div>
+          </div>
+          <div class="bill-chip">PDF Maker</div>
+        </div>
+
+        <form id="admissionForm">
+          <div class="section-title">Member Details</div>
+          <div class="grid two">
+            <label>Full Name<input name="fullName" autocomplete="name" required></label>
+            <label>Father's / Guardian Name<input name="guardianName"></label>
+            <label>Date of Birth<input name="dob" type="date"></label>
+            <label>Age<input name="age" type="number" min="1" max="120"></label>
+            <label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label>
+            <label>Mobile Number<input name="mobile" inputmode="tel" required></label>
+            <label>Alternate Number<input name="alternate" inputmode="tel"></label>
+            <label>Email ID<input name="email" type="email"></label>
+          </div>
+          <label>Address<textarea name="address" rows="2"></textarea></label>
+          <label>Pass Photo<input name="photo" type="file" accept="image/*"></label>
+
+          <div class="section-title">Emergency Contact</div>
+          <div class="grid three">
+            <label>Emergency Contact Name<input name="emergencyName"></label>
+            <label>Relation<input name="relation"></label>
+            <label>Mobile Number<input name="emergencyMobile" inputmode="tel"></label>
+          </div>
+
+          <div class="section-title">Membership Details</div>
+          <div class="grid three">
+            <label>Membership Plan<select name="plan"><option>1 Month</option><option>3 Months</option><option>6 Months</option><option>1 Year</option></select></label>
+            <label>Personal Training<select name="personalTraining"><option>No</option><option>Yes</option></select></label>
+            <label>Payment Mode<select name="paymentMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Online</option></select></label>
+            <label>Joining Date<input name="joiningDate" type="date"></label>
+            <label>Expiry Date<input name="expiryDate" type="date"></label>
+            <label>Admission Fees<input name="admissionFees" type="number" min="0" step="1"></label>
+            <label>Membership Fees<input name="membershipFees" type="number" min="0" step="1"></label>
+          </div>
+
+          <div class="section-title">Health Declaration</div>
+          <div class="grid two">
+            <label>Medical Condition?<select name="medicalCondition"><option>No</option><option>Yes</option></select></label>
+            <label>If Yes, mention<input name="medicalDetails"></label>
+            <label>Previous Injury/Surgery?<select name="injury"><option>No</option><option>Yes</option></select></label>
+            <label>Details<input name="injuryDetails"></label>
+            <label>Under Medication?<select name="medication"><option>No</option><option>Yes</option></select></label>
+            <label>Details<input name="medicationDetails"></label>
+          </div>
+
+          <div class="section-title">For Office Use Only</div>
+          <div class="grid three">
+            <label>Member ID<input name="memberId"></label>
+            <label>Received By<input name="receivedBy"></label>
+            <label>Payment Status<select name="paymentStatus"><option>Paid</option><option>Pending</option></select></label>
+          </div>
+          <label>Remarks<input name="remarks"></label>
+
+          <div class="actions">
+            <button type="button" id="clearBtn" class="secondary">Clear</button>
+            <button type="button" id="previewBtn" class="secondary">Update Preview</button>
+            <button type="submit">Download PDF</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-label="PDF preview">
+        <div class="preview-toolbar">
+          <strong>Customer PDF Preview</strong>
+          <span id="totalAmount">Total: Rs. 0</span>
+        </div>
+        <div id="preview" class="paper-preview"></div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.0/pdf-lib.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
